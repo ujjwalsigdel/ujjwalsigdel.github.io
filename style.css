@@ -203,7 +203,11 @@ footer.site .logo{color:#fff}
 .contact .lab a{font:600 italic 22px var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
 
 /* ---------- lab band ---------- */
-.labband{padding:28px 0;border-top:1px solid var(--line)}
-.labband .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px}
-.lablogo img{height:64px;width:auto}
-.labband p{margin:0;font-size:15px;color:var(--soft)}
+.labband{padding:80px 0;border-top:1px solid var(--line)}
+.labband .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.labphoto{width:100%;border-radius:4px}
+.labband p{font-size:15px;color:var(--soft)}
+.labfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:8px}
+.labfoot .more{margin-top:0}
+.lablogo img{height:56px;width:auto}
+@media(max-width:800px){.labband .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
