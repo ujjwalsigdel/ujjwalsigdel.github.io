@@ -211,3 +211,9 @@ footer.site .logo{color:#fff}
 .labfoot .more{margin-top:0}
 .lablogo img{height:56px;width:auto}
 @media(max-width:800px){.labband .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* ---------- education cards (About) ---------- */
+.edu{margin-bottom:88px}
+.edu h2{margin-bottom:32px}
+.edu .card img{aspect-ratio:4/3}
+@media(max-width:900px){.edu{margin-bottom:64px}}
