@@ -186,3 +186,13 @@ footer.site .logo{color:#fff}
   .hero-photo{order:0;justify-self:start;max-width:150px}
   .hero-photo img{aspect-ratio:1;border-radius:50%}
 }
+
+/* ---------- featured in ---------- */
+.features{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.features a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,2fr);gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.features .src{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+.features .ttl{font:600 italic 24px/1.2 var(--serif)}
+.features .dt{font-size:14px;color:var(--soft);text-align:right}
+.features .dt::after{content:"  →";color:var(--gold)}
+.features a:hover .ttl{color:var(--gold-dark)}
+@media(max-width:800px){.features a{grid-template-columns:minmax(0,1fr);gap:4px}.features .dt{text-align:left}}
