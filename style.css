@@ -1,0 +1,177 @@
+/* ============================================================
+   Ujjwal Sigdel — site styles
+   Palette: gold, off-white, charcoal, blush. Change them here.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --gold:#af862d;
+  --gold-dark:#8c6a1f;
+  --paper:#f5f4f1;
+  --ink:#2e2e2e;
+  --soft:#5d5a57;
+  --blush:#f0e4e0;
+  --night:#34323a;
+  --line:#e4e0da;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.75 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--gold-dark)}
+p{max-width:68ch;margin:0 0 1em}
+h1,h2,h3{margin:0 0 .4em;line-height:1.1;font-weight:600}
+h2{font:500 italic clamp(34px,4.5vw,52px)/1.05 var(--serif)}
+h3{font-size:18px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.paper{background:var(--paper)}
+.blush{background:var(--blush)}
+.label{display:block;font:600 13px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:18px;color:var(--soft)}
+.more{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--gold-dark);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.more:hover{color:var(--ink)}
+
+/* ---------- header / nav ---------- */
+header.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:24px;min-height:76px;position:relative}
+.logo{font:700 15px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--gold)}
+nav.menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+nav.menu a{font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent}
+nav.menu a:hover,nav.menu a[aria-current]{border-color:var(--gold)}
+nav.menu a.cv{margin-left:10px;border:1.5px solid var(--gold);border-radius:999px;padding:8px 20px;color:var(--gold-dark)}
+nav.menu a.cv:hover{background:var(--gold);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+.burger svg{width:26px;height:26px}
+@media(max-width:900px){
+  .burger{display:block}
+  nav.menu{display:none;position:absolute;left:0;right:0;top:76px;background:#fff;flex-direction:column;align-items:stretch;padding:8px 24px 20px;border-bottom:1px solid var(--line)}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:14px 0;border-bottom:1px solid var(--line)}
+  nav.menu a.cv{margin:14px 0 0;text-align:center}
+}
+
+/* ---------- home hero ---------- */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:#fff;background:#1d2b1f url(assets/img/hero-field.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,30,32,.85) 0%,rgba(30,30,32,.55) 50%,rgba(30,30,32,.1) 100%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font:700 clamp(40px,6.5vw,78px)/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero .tag{font:500 italic clamp(24px,3vw,34px)/1.25 var(--serif);max-width:26ch;margin:0 0 22px;color:#fff}
+.hero p.sub{color:#e9e6e0;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--gold);transition:.2s}
+.btn.solid{background:var(--gold);color:#fff}
+.btn.solid:hover{background:var(--gold-dark);border-color:var(--gold-dark)}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.line{color:var(--gold-dark)}
+.btn.line:hover{background:var(--gold);color:#fff}
+.honor{display:flex;align-items:center;gap:14px;margin-top:44px;font-size:14px;color:#e9e6e0}
+.honor::before{content:"";flex:none;width:44px;height:2px;background:var(--gold)}
+
+/* ---------- intro ---------- */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
+.portrait{position:relative;isolation:isolate}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.portrait::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:4px;z-index:-1}
+.intro h2 span{color:var(--gold)}
+
+/* ---------- cards ---------- */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:44px}
+.head p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:20px;width:100%}
+.card h3{font:600 italic 26px/1.15 var(--serif);margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px;margin:0}
+a.card:hover h3{color:var(--gold-dark)}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.intro .wrap{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:380px}}
+
+/* ---------- dark highlights band ---------- */
+.fade{height:160px;background:linear-gradient(#fff,var(--night))}
+.dark{background:var(--night);color:#f1efec;padding-top:24px}
+.dark h2{color:#fff}
+.dark .card p{color:#cfcbc5}
+.dark .card img{aspect-ratio:1}
+.date{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.news{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.15)}
+.news li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.news b{color:var(--gold);font-weight:600}
+@media(max-width:600px){.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* ---------- photo strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- page header (inner pages) ---------- */
+.pagehead{background:var(--paper);padding:88px 0 72px}
+.pagehead h1{font:500 italic clamp(44px,6vw,72px)/1 var(--serif);margin-bottom:20px}
+
+/* ---------- clean timeline rows ---------- */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.rows .yr{font-size:14px;font-weight:600;color:var(--gold-dark);letter-spacing:.04em;padding-top:2px}
+.rows h3{margin:0 0 2px}
+.rows .org{color:var(--soft);font-size:15px;margin:0 0 6px}
+.rows p:last-child{margin-bottom:0}
+@media(max-width:600px){.rows li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;margin-bottom:88px}
+.split:last-child{margin-bottom:0}
+.split>div:first-child h2{position:sticky;top:110px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:64px}.split>div:first-child h2{position:static}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 28px}
+.chips span{border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:14px;background:#fff}
+
+/* ---------- research projects ---------- */
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:72px 0;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}
+.project:nth-child(even) .pic{order:2}
+.project .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.project h2{font-size:clamp(30px,3.6vw,42px)}
+.qa{margin:18px 0 0;padding:0;list-style:none}
+.qa li{margin-bottom:12px}
+.qa b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
+.outputs{margin-top:18px;padding:16px 20px;background:var(--paper);border-left:3px solid var(--gold);font-size:14px;color:var(--soft)}
+@media(max-width:900px){.project{grid-template-columns:minmax(0,1fr);gap:28px;padding:48px 0}.project:nth-child(even) .pic{order:0}}
+
+/* ---------- publications ---------- */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:18px 0;border-bottom:1px solid var(--line)}
+.pubs .me{font-weight:600;color:var(--ink)}
+.pubs em{color:var(--soft)}
+.pill{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark);background:var(--blush);padding:2px 10px;border-radius:999px}
+
+/* ---------- gallery ---------- */
+.gallery{columns:3 280px;column-gap:18px}
+.gallery figure{break-inside:avoid;margin:0 0 22px}
+.gallery img{width:100%;border-radius:4px}
+.gallery figcaption{font-size:14px;color:var(--soft);padding:8px 2px 0}
+
+/* ---------- contact + footer ---------- */
+.contact{text-align:center}
+.contact p{margin-inline:auto}
+.contact .btns{justify-content:center}
+footer.site{background:var(--ink);color:#bdb8b1;font-size:14px;padding:44px 0}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer.site nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer.site a{color:#fff;text-decoration:none}
+footer.site a:hover{color:var(--gold)}
+footer.site .logo{color:#fff}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- social logo buttons ---------- */
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px}
+.social a{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-dark);background:#fff;transition:.2s}
+.social a:hover{background:var(--gold);color:#fff}
+.social svg{width:24px;height:24px}
+.social.small{margin:0;gap:10px}
+.social.small a{width:40px;height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.social.small a:hover{background:var(--gold);border-color:var(--gold)}
+.social.small svg{width:18px;height:18px}
