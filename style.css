@@ -175,3 +175,14 @@ footer.site .logo{color:#fff}
 .social.small a{width:40px;height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .social.small a:hover{background:var(--gold);border-color:var(--gold)}
 .social.small svg{width:18px;height:18px}
+
+/* ---------- portrait in the hero ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:center}
+.hero-photo{order:2;justify-self:end;width:100%;max-width:360px}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media(max-width:800px){
+  .hero{min-height:0;padding:40px 0 56px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-photo{order:0;justify-self:start;max-width:150px}
+  .hero-photo img{aspect-ratio:1;border-radius:50%}
+}
