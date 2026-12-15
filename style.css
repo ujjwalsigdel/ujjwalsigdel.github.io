@@ -196,3 +196,8 @@ footer.site .logo{color:#fff}
 .features .dt::after{content:"  →";color:var(--gold)}
 .features a:hover .ttl{color:var(--gold-dark)}
 @media(max-width:800px){.features a{grid-template-columns:minmax(0,1fr);gap:4px}.features .dt{text-align:left}}
+.dark a.card .more{color:var(--gold);align-self:flex-start}
+.dark a.card:hover h3{color:var(--gold)}
+.contact .lab{margin-top:36px;font-size:15px;color:var(--soft)}
+.contact .lab .label{margin-bottom:6px}
+.contact .lab a{font:600 italic 22px var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
